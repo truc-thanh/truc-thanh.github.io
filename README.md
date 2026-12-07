@@ -1,4 +1,6 @@
-# Astro Starter Kit: Basics
+# truc-thanh.github.io
+
+My personal website using Astro
 
 ```sh
 npm create astro@latest -- --template basics

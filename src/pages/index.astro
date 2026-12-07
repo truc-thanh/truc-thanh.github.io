@@ -1,11 +1,92 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const homepage = await getEntry('homepage', 'homepage');
+
+if (!homepage) {
+  throw new Error('Homepage content not found');
+}
+
+const projects = await getCollection('projects');
+
+const featuredProjects = homepage.data.featuredProjects
+  .map((id) => projects.find((project) => project.id === id))
+  .filter((project) => project !== undefined);
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title={`${homepage.data.name} | Portfolio`}
+  description={homepage.data.introduction}
+>
+
+  <!-- Hero section -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+
+      <h1>
+        Hi, I'm {homepage.data.name}.
+      </h1>
+
+      <h2>{homepage.data.headline}</h2>
+
+      <p class="introduction">
+        {homepage.data.introduction}
+      </p>
+
+      <div class="hero-actions">
+        <a href="/projects/" class="primary-button">
+          Explore My Work
+        </a>
+
+        <a href="/about/" class="secondary-button">
+          More About Me
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <img
+        src={homepage.data.profileImage}
+        alt={`${homepage.data.name} profile`}
+        class="profile-image"
+      />
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="featured-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">MY WORK</p>
+        <h2>Featured Projects</h2>
+        <p>
+          A selection of projects showcasing my skills
+          and practical experience.
+        </p>
+      </div>
+
+      <a href="/projects/" class="view-all-link">
+        View all projects →
+      </a>
+    </div>
+
+    <div class="project-grid">
+      {featuredProjects.map((project) => (
+        <ProjectCard
+          title={project.data.title}
+          description={project.data.description}
+          image={project.data.image}
+          slug={project.id}
+        />
+      ))}
+    </div>
+
+    {featuredProjects.length === 0 && (
+      <p>No featured projects available yet.</p>
+    )}
+  </section>
+
+</BaseLayout>

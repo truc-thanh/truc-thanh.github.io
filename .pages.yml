@@ -1,0 +1,70 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: homepage
+    label: Homepage
+    type: file
+    path: src/content/pages/homepage.md
+    fields:
+      - name: name
+        type: string
+        required: true
+
+      - name: headline
+        type: string
+        required: true
+
+      - name: introduction
+        type: text
+
+      - name: profileImage
+        label: Profile image
+        type: image
+
+      - name: featuredProjects
+        label: Featured projects
+        type: reference
+        list: true
+        options:
+          collection: projects
+  
+  - name: about
+    label: About
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        required: true
+
+      - name: headline
+        label: Subtitle
+        type: text
+
+      - name: body
+        label: About content
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    view:
+      fields: [title, description]
+    fields:
+      - name: title
+        type: string
+        required: true
+
+      - name: description
+        type: text
+
+      - name: image
+        type: image
+
+      - name: body
+        type: rich-text

@@ -1,0 +1,117 @@
+
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const about = await getEntry('about', 'about');
+
+if (!about) {
+  throw new Error('About page content not found');
+}
+
+const { Content } = await render(about);
+---
+
+<BaseLayout
+  title={`${about.data.title} | Truc Thanh`}
+  description={about.data.headline ?? 'Learn more about Truc Thanh.'}
+>
+  <section class="about-page">
+
+    <header class="about-header">
+      <p class="eyebrow">GET TO KNOW ME</p>
+
+      <h1>{about.data.title}</h1>
+
+      {about.data.headline && (
+        <p class="about-subtitle">
+          {about.data.headline}
+        </p>
+      )}
+    </header>
+
+    <article class="markdown-content">
+      <Content />
+    </article>
+
+    <div class="about-footer">
+      <a href="/projects/" class="primary-button">
+        Explore My Projects →
+      </a>
+    </div>
+
+  </section>
+
+  <style>
+    .about-page {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .about-header {
+      margin-bottom: 45px;
+    }
+
+    .about-header h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin: 12px 0;
+    }
+
+    .about-subtitle {
+      color: #64748b;
+      font-size: 1.2rem;
+      max-width: 650px;
+    }
+
+    .markdown-content {
+      color: #475569;
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .markdown-content h2 {
+      color: #20252b;
+      font-size: 1.6rem;
+      margin-top: 45px;
+      margin-bottom: 15px;
+    }
+
+    .markdown-content h2:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-content p {
+      margin-bottom: 20px;
+    }
+
+    .markdown-content li {
+      margin-bottom: 10px;
+    }
+
+    .about-footer {
+      margin-top: 55px;
+    }
+
+    .primary-button {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 7px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .primary-button:hover {
+      background: #1d4ed8;
+    }
+
+    @media (max-width: 700px) {
+      .about-page {
+        padding: 50px 24px;
+      }
+    }
+  </style>
+</BaseLayout>
