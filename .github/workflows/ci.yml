@@ -22,7 +22,7 @@ jobs:
 
       # 2. Install dependencies, build Astro and upload dist/
       - name: Build Astro site
-        uses: withastro/checkout@v6
+        uses: withastro/action@v6
 
   deploy:
     needs: build
