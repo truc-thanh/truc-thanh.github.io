@@ -63,8 +63,5 @@ content:
       - name: description
         type: text
 
-      - name: image
-        type: image
-
       - name: body
         type: rich-text
