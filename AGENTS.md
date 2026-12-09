@@ -26,7 +26,7 @@ Shared classes (`.eyebrow`, `.primary-button`, `.project-card`, `.project-grid`,
 
 ## Known gaps (expected state, not bugs to hide)
 
-`astro build` currently emits exactly 2 pages (`/`, `/about/`), but the nav and links already point at routes that do not exist yet: `/projects/`, `/contact/` and `/projects/<slug>/` detail pages. The resume button points at `/May Nguyen.pdf`, while the uploaded file sits at `public/uploads/May Nguyen.pdf`. Implement the missing page when asked, don't remove the link.
+`astro build` currently emits 4 pages (`/`, `/about/`, `/projects/`, `/projects/<slug>/`), but the nav already points at a route that does not exist yet: `/contact/`. The resume button points at `/May Nguyen.pdf`, while the uploaded file sits at `public/uploads/May Nguyen.pdf`. Implement the missing page when asked, don't remove the link.
 
 ## Docs
 

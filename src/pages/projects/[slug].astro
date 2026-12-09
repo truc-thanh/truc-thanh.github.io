@@ -1,0 +1,158 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+
+const { Content } = await render(project);
+
+const formattedDate = project.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+});
+---
+
+<BaseLayout
+  title={`${project.data.title} | Truc Thanh`}
+  description={project.data.description}
+>
+
+  <section class="project-page">
+
+    <div class="project-back">
+      <a href="/projects/" class="back-link">
+        ← Back to all projects
+      </a>
+    </div>
+
+    <header class="project-header">
+      <p class="eyebrow">{formattedDate}</p>
+
+      <h1>{project.data.title}</h1>
+
+      <p class="project-lead">
+        {project.data.description}
+      </p>
+
+      {project.data.tags.length > 0 && (
+        <ul class="project-tags">
+          {project.data.tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <article class="markdown-content">
+      <Content />
+    </article>
+
+    {project.data.links.length > 0 && (
+      <section class="project-links">
+        <h2>Deliverables</h2>
+
+        <div class="project-link-actions">
+          {project.data.links.map((link) => (
+            <a href={link.url} class="primary-button">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+  </section>
+
+  <style>
+    .project-page {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .project-header {
+      margin-bottom: 45px;
+    }
+
+    .project-header h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin: 12px 0;
+    }
+
+    .project-lead {
+      color: var(--muted);
+      font-size: 1.2rem;
+      max-width: 650px;
+    }
+
+    .markdown-content {
+      color: #475569;
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .markdown-content h2 {
+      color: #20252b;
+      font-size: 1.6rem;
+      margin-top: 45px;
+      margin-bottom: 15px;
+    }
+
+    .markdown-content h2:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-content p {
+      margin-bottom: 20px;
+    }
+
+    .markdown-content li {
+      margin-bottom: 10px;
+    }
+
+    .project-links {
+      margin-top: 45px;
+    }
+
+    .project-links h2 {
+      font-size: 1.4rem;
+      margin: 0 0 16px;
+    }
+
+    .project-link-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .project-back {
+      margin-bottom: 40px;
+    }
+
+    .back-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      .project-page {
+        padding: 50px 24px;
+      }
+    }
+  </style>
+
+</BaseLayout>

@@ -3,13 +3,14 @@
 All copy lives as markdown under `src/content/`, loaded through the collections in
 `src/content.config.ts` and read from the page templates.
 
-## The three collections
+## The four collections
 
 | collection | files | read by |
 | --- | --- | --- |
 | `homepage` | `src/content/pages/homepage.md` | `src/pages/index.astro` |
 | `about` | `src/content/pages/about.md` | `src/pages/about.astro` |
-| `projects` | `src/content/projects/*.md` | `src/pages/index.astro` (featured cards) |
+| `projectsPage` | `src/content/pages/projects.md` | `src/pages/projects/index.astro` |
+| `projects` | `src/content/projects/*.md` | `src/pages/index.astro` (featured cards), `src/pages/projects/` (full list + detail pages) |
 
 Each uses the `glob` loader with an explicit `base`, so the **entry id is the
 filename without its extension** — not the `title` in the frontmatter.
@@ -42,10 +43,12 @@ to anyone viewing source. Keep review notes in the commit or pull request instea
 
 ## Adding a project
 
-1. Add `src/content/projects/<slug>.md` with `title` and `description`.
-2. Nothing to register — the `*.md` glob picks it up.
+1. Add `src/content/projects/<slug>.md` with `title`, `description` and `date`
+   (plus optional `tags` and `links` of `{label, url}`).
+2. Nothing to register — the `*.md` glob picks it up, and it appears on
+   `/projects/`, sorted newest first by `date`.
 3. To feature it, add `<slug>` to `featuredProjects` in `src/content/pages/homepage.md`.
-4. The card links to `/projects/<slug>/`, which does not exist yet.
+4. The card links to `/projects/<slug>/`, rendered by `src/pages/projects/[slug].astro`.
 
 ## Adding a field, page or collection
 

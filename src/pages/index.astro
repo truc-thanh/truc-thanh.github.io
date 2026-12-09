@@ -79,12 +79,14 @@ const featuredProjects = homepage.data.featuredProjects
           title={project.data.title}
           description={project.data.description}
           slug={project.id}
+          date={project.data.date}
+          tags={project.data.tags}
         />
       ))}
     </div>
 
     {featuredProjects.length === 0 && (
-      <p>No featured projects available yet.</p>
+      <p class="section-empty">No featured projects available yet.</p>
     )}
   </section>
 

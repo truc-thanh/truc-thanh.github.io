@@ -30,6 +30,18 @@ const about = defineCollection({
   })
 })
 
+// Projects page content
+const projectsPage = defineCollection({
+  loader: glob({
+    pattern: 'projects.md',
+    base: './src/content/pages',
+  }),
+  schema: z.object({
+    title: z.string(),
+    headline: z.string().optional(),
+  })
+})
+
 // Projects content
 const projects = defineCollection({
   loader: glob({
@@ -39,11 +51,22 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    date: z.coerce.date(),
+    tags: z.array(z.string()).default([]),
+    links: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+        })
+      )
+      .default([]),
   }),
 });
 
 export const collections = {
   homepage,
   about,
+  projectsPage,
   projects,
 };

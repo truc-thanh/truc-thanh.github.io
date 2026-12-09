@@ -3,15 +3,34 @@ interface Props {
   title: string;
   description: string;
   slug: string;
+  date?: Date;
+  tags?: string[];
 }
 
-const { title, description, slug } = Astro.props;
+const { title, description, slug, date, tags = [] } = Astro.props;
+
+const formattedDate = date
+  ? date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })
+  : undefined;
 ---
 
 <article class="project-card">
   <div class="project-content">
     <h3>{title}</h3>
+
+    {formattedDate && (
+      <p class="project-meta">{formattedDate}</p>
+    )}
+
     <p>{description}</p>
+
+    {tags.length > 0 && (
+      <ul class="project-tags">
+        {tags.map((tag) => (
+          <li class="tag">{tag}</li>
+        ))}
+      </ul>
+    )}
 
     <a href={`/projects/${slug}/`} class="project-link">
       View project →

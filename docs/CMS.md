@@ -9,7 +9,7 @@ build time — it only decides what a person can edit in the browser.
   committed under `public/uploads/` and referenced in markdown as `/uploads/<file>`.
 - `type: file` entries (`homepage`, `about`) target one specific markdown file.
 - `type: collection` (`projects`) targets a folder, names new files
-  `filename: "{primary}.md"`, and lists entries by `title` / `description`.
+  `filename: "{primary}.md"`, and lists entries by `title` / `date` / `tags`.
 
 ## The rule: a content field lives in two files
 

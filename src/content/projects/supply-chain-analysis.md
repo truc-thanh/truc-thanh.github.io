@@ -3,6 +3,11 @@ title: Supply Chain Analysis
 description: >
   An analysis of supply chain performance using data
   analytics and visualisation.
+date: 2026-12-08
+tags:
+  - Data Analytics
+  - Visualisation
+  - Supply Chain
 ---
 
 ## Project Overview
