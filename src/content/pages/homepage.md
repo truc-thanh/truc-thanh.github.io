@@ -1,5 +1,4 @@
 ---
-name: May Nguyen
 headline: Supply Chain & Logistics Professional
 introduction: >
   I'm a recent graduate passionate about supply chain management,

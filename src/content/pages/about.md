@@ -3,8 +3,6 @@ title: About Me
 headline: Getting to know me and my professional journey
 ---
 
-<!-- Before publishing, have your friend replace general statements with specific details about her degree, university projects, actual software skills and career interests. Don't list skills she cannot confidently demonstrate. -->
-
 ## My Background
 
 I'm a recent graduate with an interest in supply chain management,

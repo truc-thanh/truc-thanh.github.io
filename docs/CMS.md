@@ -7,7 +7,10 @@ build time — it only decides what a person can edit in the browser.
 
 - `media.input: public/uploads`, `media.output: /uploads` — uploaded files are
   committed under `public/uploads/` and referenced in markdown as `/uploads/<file>`.
-- `type: file` entries (`homepage`, `about`) target one specific markdown file.
+  Nothing else in `public/` belongs to the CMS — `public/fonts/` is committed by
+  hand and must not be edited from the CMS UI.
+- `type: file` entries (`site`, `homepage`, `about`, `projectsPage`,
+  `contactPage`) target one specific markdown file.
 - `type: collection` (`projects`) targets a folder, names new files
   `filename: "{primary}.md"`, and lists entries by `title` / `date` / `tags`.
 

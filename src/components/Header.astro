@@ -1,16 +1,37 @@
+---
+import { getSite } from '../lib/site';
+
+const site = await getSite();
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const pathname = Astro.url.pathname;
+
+const isCurrent = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
 <header class="site-header">
-  <nav class="navigation">
-    <a href="/" class="logo">May Nguyen.</a>
+  <nav class="navigation" aria-label="Main">
+
+    <a href="/" class="logo">{site.data.name}.</a>
 
     <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="/projects/">Projects</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
+      {links.map((link) => (
+        <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
     </div>
 
-    <a href="/uploads/May Nguyen.pdf" target="_blank" class="resume-button">
+    <a href={site.data.resumeUrl} target="_blank" class="resume-button">
       Download Resume
     </a>
+
   </nav>
 </header>

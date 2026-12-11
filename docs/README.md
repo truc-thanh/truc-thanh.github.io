@@ -30,12 +30,21 @@ markdown out of `src/content/` — see [CONTENT.md](./CONTENT.md).
 
 - Shared classes (`.site-header`, `.navigation`, `.eyebrow`, `.primary-button`,
   `.secondary-button`, `.section-heading`, `.project-grid`, `.project-card`,
-  `.site-footer`) exist **only** in `src/styles/global.css`.
+  `.markdown-content`, `.site-footer`, `.footer-nav`) exist **only** in
+  `src/styles/global.css`.
 - `Header.astro`, `Footer.astro` and `ProjectCard.astro` contain no `<style>`
   block: restyling them means editing global.css, and their class names are a
   contract between files that are never imported into one another.
 - Page-specific rules are inlined in a scoped `<style>` block, as in
-  `src/pages/about.astro`.
-- Colour tokens are `:root { --accent: #2563eb; --muted: #64748b; --surface: #f8fafc; }`.
-  global.css uses them via `var(...)`; the scoped block in `about.astro` repeats
-  the same hex values as literals.
+  `src/pages/about.astro`. Scoped blocks reference tokens — they must not
+  redeclare a shared class the way `about.astro` once redeclared
+  `.primary-button`.
+- Everything stylable is a token in `:root`: colours (`--accent`, `--muted`,
+  `--surface`, `--ink`, `--line`), the type scale (`--text-xs` … `--text-display`),
+  spacing (`--space-2xs` … `--space-2xl`) and radii. Changing a value there
+  changes every page; there are no hardcoded hex values left in templates.
+- Fonts are self-hosted: `@font-face` at the top of `global.css` points at
+  `public/fonts/*.woff2` (Inter variable, IBM Plex Mono 400/500), with their
+  SIL OFL licences committed alongside. No third-party font requests.
+- Metadata (`.eyebrow`, `.project-meta`, `.tag`, `.view-all-link`, the footer)
+  renders in `var(--font-mono)` with `tabular-nums` on dates.

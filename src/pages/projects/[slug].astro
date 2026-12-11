@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSite } from '../../lib/site';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -13,16 +14,18 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 
+const site = await getSite();
+
 const { Content } = await render(project);
 
 const formattedDate = project.data.date.toLocaleDateString('en-US', {
   year: 'numeric',
-  month: 'long',
+  month: 'short',
 });
 ---
 
 <BaseLayout
-  title={`${project.data.title} | Truc Thanh`}
+  title={`${project.data.title} | ${site.data.name}`}
   description={project.data.description}
 >
 
@@ -76,67 +79,47 @@ const formattedDate = project.data.date.toLocaleDateString('en-US', {
     .project-page {
       max-width: 850px;
       margin: 0 auto;
-      padding: 80px 24px;
+      padding: var(--space-2xl) var(--space-md);
     }
 
     .project-header {
-      margin-bottom: 45px;
+      margin-bottom: var(--space-lg);
     }
 
     .project-header h1 {
-      font-size: clamp(2.5rem, 5vw, 3.5rem);
-      line-height: 1.2;
-      margin: 12px 0;
+      font-size: var(--text-display);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: var(--space-xs) 0;
     }
 
     .project-lead {
       color: var(--muted);
-      font-size: 1.2rem;
+      font-size: var(--text-lg);
       max-width: 650px;
     }
 
-    .markdown-content {
-      color: #475569;
-      font-size: 1.05rem;
-      line-height: 1.9;
-    }
-
-    .markdown-content h2 {
-      color: #20252b;
-      font-size: 1.6rem;
-      margin-top: 45px;
-      margin-bottom: 15px;
-    }
-
-    .markdown-content h2:first-child {
-      margin-top: 0;
-    }
-
-    .markdown-content p {
-      margin-bottom: 20px;
-    }
-
-    .markdown-content li {
-      margin-bottom: 10px;
+    .project-header .project-tags {
+      margin-top: var(--space-sm);
     }
 
     .project-links {
-      margin-top: 45px;
+      margin-top: var(--space-lg);
     }
 
     .project-links h2 {
-      font-size: 1.4rem;
-      margin: 0 0 16px;
+      font-size: var(--text-xl);
+      margin: 0 0 var(--space-sm);
     }
 
     .project-link-actions {
       display: flex;
-      gap: 14px;
+      gap: var(--space-sm);
       flex-wrap: wrap;
     }
 
     .project-back {
-      margin-bottom: 40px;
+      margin-bottom: var(--space-lg);
     }
 
     .back-link {
@@ -150,7 +133,7 @@ const formattedDate = project.data.date.toLocaleDateString('en-US', {
 
     @media (max-width: 700px) {
       .project-page {
-        padding: 50px 24px;
+        padding: var(--space-xl) var(--space-md);
       }
     }
   </style>

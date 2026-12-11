@@ -1,0 +1,221 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSite } from '../lib/site';
+
+const contact = await getEntry('contactPage', 'contact');
+
+if (!contact) {
+  throw new Error('Contact page content not found');
+}
+
+const site = await getSite();
+
+const { Content } = await render(contact);
+
+/** linkedin.com/in/handle rather than https://www.linkedin.com/in/handle/ */
+const shortUrl = (url: string) =>
+  url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+---
+
+<BaseLayout
+  title={`${contact.data.title} | ${site.data.name}`}
+  description={contact.data.headline ?? `Get in touch with ${site.data.name}.`}
+>
+  <section class="contact-page">
+
+    <div class="contact-brief">
+      <p class="eyebrow">Get in touch</p>
+
+      <h1>{contact.data.title}</h1>
+
+      {site.data.availability && (
+        <p class="contact-lead">{site.data.availability}</p>
+      )}
+
+      {contact.data.headline && (
+        <p class="contact-subtitle">{contact.data.headline}</p>
+      )}
+    </div>
+
+    <aside class="contact-details" aria-label="Contact details">
+      <p class="details-label">Details</p>
+
+      <dl class="details-list">
+        <div class="detail-row">
+          <dt>Email</dt>
+          <dd>
+            <a href={`mailto:${site.data.email}`} class="detail-email">
+              {site.data.email}
+            </a>
+          </dd>
+        </div>
+
+        {site.data.links.map((link) => (
+          <div class="detail-row">
+            <dt>{link.label}</dt>
+            <dd>
+              <a href={link.url} target="_blank" rel="noopener">
+                {shortUrl(link.url)}
+              </a>
+            </dd>
+          </div>
+        ))}
+
+        {site.data.location && (
+          <div class="detail-row">
+            <dt>Location</dt>
+            <dd>{site.data.location}</dd>
+          </div>
+        )}
+      </dl>
+    </aside>
+
+    <article class="contact-body markdown-content">
+      <Content />
+    </article>
+
+  </section>
+
+  <style>
+    .contact-page {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-md);
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      column-gap: var(--space-xl);
+      row-gap: var(--space-lg);
+      grid-template-areas:
+        'brief details'
+        'body details';
+      align-items: start;
+    }
+
+    .contact-brief {
+      grid-area: brief;
+    }
+
+    .contact-brief h1 {
+      font-size: var(--text-display);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .contact-lead {
+      font-size: var(--text-2xl);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: var(--space-sm) 0 0;
+      max-width: 22ch;
+    }
+
+    .contact-subtitle {
+      color: var(--muted);
+      font-size: var(--text-md);
+      margin: var(--space-sm) 0 0;
+      max-width: 46ch;
+    }
+
+    .contact-body {
+      grid-area: body;
+    }
+
+    .contact-details {
+      grid-area: details;
+      position: sticky;
+      top: 104px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: var(--space-md);
+    }
+
+    .details-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 var(--space-2xs);
+    }
+
+    .details-list {
+      margin: 0;
+    }
+
+    .detail-row {
+      padding: var(--space-sm) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail-row:first-child {
+      padding-top: var(--space-xs);
+    }
+
+    .detail-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .details-list dt {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .details-list dd {
+      margin: var(--space-2xs) 0 0;
+      color: var(--ink-2);
+      overflow-wrap: break-word;
+    }
+
+    .details-list a {
+      transition: color 140ms ease;
+    }
+
+    .details-list a:hover {
+      color: var(--accent);
+    }
+
+    .detail-email {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .detail-email:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .contact-page {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+        grid-template-areas:
+          'brief'
+          'details'
+          'body';
+      }
+
+      .contact-details {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .contact-page {
+        padding: var(--space-xl) var(--space-md);
+      }
+
+      .contact-lead {
+        font-size: var(--text-xl);
+      }
+    }
+  </style>
+</BaseLayout>

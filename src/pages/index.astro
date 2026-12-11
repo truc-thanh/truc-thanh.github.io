@@ -2,12 +2,15 @@
 import { getEntry, getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { getSite } from '../lib/site';
 
 const homepage = await getEntry('homepage', 'homepage');
 
 if (!homepage) {
   throw new Error('Homepage content not found');
 }
+
+const site = await getSite();
 
 const projects = await getCollection('projects');
 
@@ -17,17 +20,17 @@ const featuredProjects = homepage.data.featuredProjects
 ---
 
 <BaseLayout
-  title={`${homepage.data.name} | Portfolio`}
+  title={`${site.data.name} | Portfolio`}
   description={homepage.data.introduction}
 >
 
   <!-- Hero section -->
   <section class="hero">
     <div class="hero-content">
-      <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+      <p class="eyebrow">Welcome to my portfolio</p>
 
       <h1>
-        Hi, I'm {homepage.data.name}.
+        Hi, I'm {site.data.name}.
       </h1>
 
       <h2>{homepage.data.headline}</h2>
@@ -50,8 +53,10 @@ const featuredProjects = homepage.data.featuredProjects
     <div class="hero-image-wrapper">
       <img
         src={homepage.data.profileImage}
-        alt={`${homepage.data.name} profile`}
+        alt={`${site.data.name} profile`}
         class="profile-image"
+        width="290"
+        height="340"
       />
     </div>
   </section>
@@ -60,7 +65,7 @@ const featuredProjects = homepage.data.featuredProjects
   <section class="featured-section">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">MY WORK</p>
+        <p class="eyebrow">My work</p>
         <h2>Featured Projects</h2>
         <p>
           A selection of projects showcasing my skills

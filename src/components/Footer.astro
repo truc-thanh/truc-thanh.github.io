@@ -1,4 +1,18 @@
+---
+import { getSite } from '../lib/site';
+
+const site = await getSite();
+---
+
 <footer class="site-footer">
-  <p>© {new Date().getFullYear()} Truc Thanh.</p>
-  <p>Built with Astro.</p>
+  <p>© {new Date().getFullYear()} {site.data.name}</p>
+
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="/projects/">Projects</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <a href={site.data.resumeUrl} target="_blank">Resume</a>
+  </nav>
+
+  <p>Built with Astro</p>
 </footer>

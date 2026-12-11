@@ -3,15 +3,56 @@ media:
   output: /uploads
 
 content:
+  - name: site
+    label: Site identity
+    type: file
+    path: src/content/pages/site.md
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+
+      - name: email
+        label: Email address
+        type: string
+        required: true
+
+      - name: links
+        label: Profile links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            required: true
+
+          - name: url
+            type: string
+            required: true
+
+      - name: resumeUrl
+        label: Resume link
+        type: string
+        required: true
+
+      - name: location
+        label: Location
+        type: string
+
+      - name: availability
+        label: Availability
+        type: text
+
+      - name: defaultDescription
+        label: Default meta description
+        type: text
+
   - name: homepage
     label: Homepage
     type: file
     path: src/content/pages/homepage.md
     fields:
-      - name: name
-        type: string
-        required: true
-
       - name: headline
         type: string
         required: true
@@ -52,6 +93,20 @@ content:
     label: Projects page
     type: file
     path: src/content/pages/projects.md
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        required: true
+
+      - name: headline
+        label: Subtitle
+        type: text
+
+  - name: contactPage
+    label: Contact page
+    type: file
+    path: src/content/pages/contact.md
     fields:
       - name: title
         label: Page title

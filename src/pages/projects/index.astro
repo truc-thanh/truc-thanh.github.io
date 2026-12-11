@@ -1,6 +1,8 @@
 ---
 import { getEntry, getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getSite } from '../../lib/site';
 
 const projectsPage = await getEntry('projectsPage', 'projects');
 
@@ -8,17 +10,16 @@ if (!projectsPage) {
   throw new Error('Projects page content not found');
 }
 
+const site = await getSite();
+
 const projects = (await getCollection('projects')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
-
-const formattedDate = (date: Date) =>
-  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 ---
 
 <BaseLayout
-  title={`${projectsPage.data.title} | Truc Thanh`}
-  description={projectsPage.data.headline ?? 'All projects by Truc Thanh.'}
+  title={`${projectsPage.data.title} | ${site.data.name}`}
+  description={projectsPage.data.headline ?? `All projects by ${site.data.name}.`}
 >
 
   <section class="projects-section">
@@ -32,34 +33,15 @@ const formattedDate = (date: Date) =>
       </div>
     </div>
 
-    <div class="project-list">
+    <div class="project-grid">
       {projects.map((project) => (
-        <article class="project-row">
-          <div class="project-row-header">
-            <h3>
-              <a href={`/projects/${project.id}/`} class="project-row-link">
-                {project.data.title}
-              </a>
-            </h3>
-
-            <span class="project-row-meta">
-              {formattedDate(project.data.date)}
-              <span class="project-row-arrow" aria-hidden="true">→</span>
-            </span>
-          </div>
-
-          <p class="project-row-description">
-            {project.data.description}
-          </p>
-
-          {project.data.tags.length > 0 && (
-            <ul class="project-tags">
-              {project.data.tags.map((tag) => (
-                <li class="tag">{tag}</li>
-              ))}
-            </ul>
-          )}
-        </article>
+        <ProjectCard
+          title={project.data.title}
+          description={project.data.description}
+          slug={project.id}
+          date={project.data.date}
+          tags={project.data.tags}
+        />
       ))}
     </div>
 
@@ -70,83 +52,12 @@ const formattedDate = (date: Date) =>
 
   <style>
     .projects-section {
-      padding: 80px 24px;
-    }
-
-    .project-list {
-      max-width: 1052px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .project-row {
-      position: relative;
-      padding: 26px 28px;
-      background: var(--surface);
-      border-radius: 12px;
-    }
-
-    .project-row-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .project-row-header h3 {
-      margin: 0;
-      font-size: 1.35rem;
-    }
-
-    .project-row-link::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-    }
-
-    .project-row-meta {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-
-    .project-row-arrow {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .project-row-description {
-      color: var(--muted);
-      max-width: 720px;
-      margin: 8px 0 0;
-    }
-
-    .project-row .project-tags {
-      margin-top: 14px;
-    }
-
-    .project-row:hover .project-row-link {
-      color: var(--accent);
+      padding: var(--space-2xl) 24px;
     }
 
     @media (max-width: 768px) {
       .projects-section {
-        padding: 50px 24px;
-      }
-
-      .project-row {
-        padding: 20px 22px;
-      }
-
-      .project-row-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
+        padding: var(--space-xl) 24px;
       }
     }
   </style>
