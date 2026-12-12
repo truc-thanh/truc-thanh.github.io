@@ -1,6 +1,6 @@
 # truc-thanh.github.io
 
-My personal website using [Astro](https://astro.build), deployed to GitHub Pages.
+My personal website using [Astro](https://astro.build), deployed to GitHub Pages. Follow me [here](truc-thanh.github.io).
 
 ## 🚀 Project structure
 
