@@ -49,7 +49,6 @@ const about = defineCollection({
   schema: z.object({
     title: z.string(),
     headline: z.string().optional(),
-    profileImage: z.string().optional(),
   })
 })
 
